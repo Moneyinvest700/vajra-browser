@@ -1,0 +1,12 @@
+'use strict';let state={profile:'Personal',side:true,bookmarks:[],history:[],vault:false};let page='home';const $=id=>document.getElementById(id);const run=(a,v)=>window.vajra.action(a,v);const dyn=$('dynamic');
+function text(tag,s){const e=document.createElement(tag);e.textContent=s;return e;}
+function button(s,fn){const b=text('button',s);b.addEventListener('click',fn);return b;}
+function render(){dyn.replaceChildren();if(page==='profiles'){dyn.append(text('h2','Profiles'),text('p','Separate local browser sessions on this device.'));for(const k of ['Personal','Work'])dyn.append(button(k+(state.profile===k?' (active)':''),()=>run('profile',k)));}
+else if(page==='bookmarks'||page==='history'){dyn.append(text('h2',page==='bookmarks'?'Bookmarks':'History'));const rows=state[page]||[];if(!rows.length)dyn.append(text('p','Nothing saved yet.'));for(const u of rows)dyn.append(button(u,()=>run('open',u)));}
+else if(page==='settings'){dyn.append(text('h2','Privacy and network'),text('p','Uses the operating system network settings. HTTPS navigation only; remote pages have no Node.js access. Website permissions and popup windows are disabled in this preview.'));}
+else if(page==='vault'){dyn.append(text('h2','Local key vault'),text('p',state.vault?'An encrypted token is stored locally.':'No token saved.'),text('p','This is local encrypted storage only, not license activation. Enter only a token you are authorized to use.'));const input=document.createElement('input');input.type='password';input.placeholder='Authorized token';input.autocomplete='off';dyn.append(input,button('Save encrypted token',()=>{const v=input.value;input.value='';if(v)run('vaultSave',v);}));}}
+document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.action==='home'){page='home';render();}run(b.dataset.action);}));
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{page=b.dataset.page;run('library');render();}));
+$('addressForm').addEventListener('submit',e=>{e.preventDefault();run('open',$('address').value);});
+window.vajra.state(s=>{const redraw=state.profile!==s.profile||state.vault!==s.vault||JSON.stringify(state.bookmarks)!==JSON.stringify(s.bookmarks)||JSON.stringify(state.history)!==JSON.stringify(s.history);state=s;$('sidebar').hidden=!s.side;$('profile').textContent=s.profile;if(s.active&&s.url)$('address').value=s.url;if(redraw)render();});
+window.vajra.notice(s=>$('notice').textContent=s);

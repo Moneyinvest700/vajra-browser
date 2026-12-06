@@ -1,0 +1,3 @@
+VAJRA BROWSER - CLEAN WINDOWS PREVIEW
+Extract the entire ZIP, then open Start Vajra.cmd. Windows x64.
+This independently written preview is not the prior V12 application. It includes HTTPS browsing, local Personal/Work sessions, navigation, bookmarks, history and an encrypted local token vault. It does not contain a license activation service, fingerprint modification or desktop extension management. No previous profiles, credentials or private signing material are included. Keep Electron updated for security.

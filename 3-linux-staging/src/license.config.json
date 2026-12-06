@@ -1,0 +1,7 @@
+{
+  "server": "https://truslogin.online",
+  "publicKey": "CCO4C50hWDkP+Ly5f4LMCpK1BV8+Rymd9AvCtxKGNBo=",
+  "buyUrl": "https://vajra.online/#pricing",
+  "offlineGraceDays": 7,
+  "validateEveryHours": 6
+}

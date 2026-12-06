@@ -1,0 +1,1 @@
+const {contextBridge,ipcRenderer}=require('electron');contextBridge.exposeInMainWorld('vajra',{action:(a,v)=>ipcRenderer.invoke('action',a,v),state:cb=>ipcRenderer.on('state',(_,s)=>cb(s)),notice:cb=>ipcRenderer.on('notice',(_,s)=>cb(s))});

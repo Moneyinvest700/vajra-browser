@@ -1,0 +1,13 @@
+{
+    "name":  "vajra-browser",
+    "productName":  "Vajra Browser",
+    "version":  "2.4.1",
+    "description":  "Anti-detect browser - isolated profiles, fingerprint, proxy",
+    "author":  "Vajra",
+    "main":  "src/main.js",
+    "dependencies":  {
+                         "adm-zip":  "^0.5.16",
+                         "electron-updater":  "^6.3.9",
+                         "playwright":  "^1.50.0"
+                     }
+}
